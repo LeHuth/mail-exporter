@@ -1,0 +1,4 @@
+/* The design system's web fonts: Inter (body, UI) and Jost (display). Both are under the
+   SIL Open Font License and may ship with a product bundle. See FONT-LICENSE.md. */
+@import url("./inter.css");
+@import url("./jost.css");

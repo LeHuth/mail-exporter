@@ -1,0 +1,34 @@
+:root {
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --font-display: Jost, "Trebuchet MS", system-ui, sans-serif;
+  --font-body: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --app-line: rgba(255, 255, 255, 0.1);
+  --app-line-strong: rgba(255, 255, 255, 0.18);
+  --app-text-strong: rgb(255, 255, 255);
+  --app-text-body: rgba(255, 255, 255, 0.88);
+  --app-text-muted: rgba(255, 255, 255, 0.78);
+  --app-row-hover: rgba(255, 255, 255, 0.03);
+  --app-page: rgb(5, 30, 46);
+  --app-surface: rgb(5, 33, 51);
+  --app-surface-head: rgb(5, 33, 51);
+  --signal-base: rgb(0, 144, 215);
+  --signal-hover: rgb(0, 164, 245);
+  --signal-pressed: rgb(1, 107, 163);
+  --accent-on: rgb(255, 255, 255);
+  --font-display: Jost, "Trebuchet MS", system-ui, sans-serif;
+}
+[data-theme="light"] {
+  --app-line: rgb(204, 212, 224);
+  --app-line-strong: rgb(184, 194, 210);
+  --app-text-strong: rgb(15, 23, 35);
+  --app-text-body: rgb(31, 39, 53);
+  --app-text-muted: rgb(55, 64, 80);
+  --app-row-hover: rgb(247, 249, 252);
+  --app-page: rgb(236, 241, 248);
+  --app-surface: rgb(255, 255, 255);
+  --app-surface-head: rgb(238, 242, 248);
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="cpp/favicon.svg"><title>Mail Exporter</title>
+<link rel="stylesheet" href="ui.css">
+<script src="theme.js"></script>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<script defer src="fflate.js"></script><script defer src="attachments.js"></script><script defer src="outlook.js"></script><script defer src="app.js"></script></head>
+<body>
+<main>
+<header><h1>Mail Exporter</h1><small id="demo" hidden>Testdaten</small></header>
+<section aria-label="Export">
+  <div class="selection">
+    <div><small>Auswahl in Outlook</small><h2 id="count" aria-live="polite">Verbindung läuft …</h2></div>
+    <button id="refresh" hidden title="Auswahl aktualisieren" aria-label="Auswahl aktualisieren">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 10a9 9 0 0 0-16-4L3 9m0-6v6h6M3 14a9 9 0 0 0 16 4l2-3m0 6v-6h-6"/>
+      </svg>
+    </button>
+  </div>
+  <fieldset id="options">
+    <div class="block">
+      <fieldset><legend>Exportieren</legend>
+        <label><input name="mode" type="radio" id="eml" checked> Ganze Nachrichten (.eml)</label>
+        <label><input name="mode" type="radio" id="attachments"> Nur Anhänge</label>
+      </fieldset>
+    </div>
+    <div id="filters" hidden>
+      <div class="block">
+        <fieldset><legend>Dateitypen</legend>
+          <div class="grid">
+            <label><input type="checkbox" id="pdf" checked> PDF</label>
+            <label><input type="checkbox" id="xml" checked> XML</label>
+            <label><input type="checkbox" id="images"> Bilder</label>
+            <label><input type="checkbox" id="other"> Sonstige</label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="block">
+        <label><input type="checkbox" id="inline" checked> Eingebettete Bilder ignorieren</label>
+        <label><input type="checkbox" id="dedup" checked> Identische Dateien nur einmal speichern</label>
+        <label class="group"><span class="caption">Ordner im ZIP</span>
+          <select id="group">
+            <option value="">Keine Unterordner</option>
+            <option value="sender">Nach Absender</option>
+            <option value="date">Nach Erstelldatum</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </fieldset>
+  <div class="actions">
+    <progress hidden id="bar" aria-label="Exportfortschritt"></progress>
+    <p role="status" id="info">Bitte kurz warten.</p>
+    <details id="report" hidden><summary id="summary"></summary><ul id="notes"></ul></details>
+    <button id="run" disabled>ZIP erstellen</button>
+    <a id="save" hidden>ZIP herunterladen</a>
+  </div>
+</section>
+<footer>ZIP lokal ohne Cloud-Synchronisierung speichern und vor dem Import entpacken.</footer>
+</main></body></html>
